@@ -5,9 +5,9 @@ import { withTempHome } from "./test-helpers.js";
 
 describe("config pruning defaults", () => {
   it("does not enable contextPruning by default", async () => {
-    const prevApiKey = process.env.ANTHROPIC_API_KEY;
+    const prevApiKey = process.env.OPEN_JAMMY;
     const prevOauthToken = process.env.ANTHROPIC_OAUTH_TOKEN;
-    process.env.ANTHROPIC_API_KEY = "";
+    process.env.OPEN_JAMMY = "";
     process.env.ANTHROPIC_OAUTH_TOKEN = "";
     await withTempHome(async (home) => {
       const configDir = path.join(home, ".openclaw");
@@ -25,9 +25,9 @@ describe("config pruning defaults", () => {
       expect(cfg.agents?.defaults?.contextPruning?.mode).toBeUndefined();
     });
     if (prevApiKey === undefined) {
-      delete process.env.ANTHROPIC_API_KEY;
+      delete process.env.OPEN_JAMMY;
     } else {
-      process.env.ANTHROPIC_API_KEY = prevApiKey;
+      process.env.OPEN_JAMMY = prevApiKey;
     }
     if (prevOauthToken === undefined) {
       delete process.env.ANTHROPIC_OAUTH_TOKEN;

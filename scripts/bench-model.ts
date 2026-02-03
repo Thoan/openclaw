@@ -82,10 +82,10 @@ async function main(): Promise<void> {
   const runs = parseRuns(parseArg("--runs"));
   const prompt = parseArg("--prompt") ?? DEFAULT_PROMPT;
 
-  const anthropicKey = process.env.ANTHROPIC_API_KEY?.trim();
+  const anthropicKey = process.env.OPEN_JAMMY?.trim();
   const minimaxKey = process.env.MINIMAX_API_KEY?.trim();
   if (!anthropicKey) {
-    throw new Error("Missing ANTHROPIC_API_KEY in environment.");
+    throw new Error("Missing OPEN_JAMMY in environment.");
   }
   if (!minimaxKey) {
     throw new Error("Missing MINIMAX_API_KEY in environment.");

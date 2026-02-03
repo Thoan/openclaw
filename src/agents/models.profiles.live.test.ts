@@ -188,7 +188,7 @@ describeLive("live models (profile keys)", () => {
       }
       const anthropicKeys = collectAnthropicApiKeys();
       if (anthropicKeys.length > 0) {
-        process.env.ANTHROPIC_API_KEY = anthropicKeys[0];
+        process.env.OPEN_JAMMY = anthropicKeys[0];
         logProgress(`[live-models] anthropic keys loaded: ${anthropicKeys.length}`);
       }
 
@@ -257,7 +257,7 @@ describeLive("live models (profile keys)", () => {
           model.provider === "anthropic" && anthropicKeys.length > 0 ? anthropicKeys.length : 1;
         for (let attempt = 0; attempt < attemptMax; attempt += 1) {
           if (model.provider === "anthropic" && anthropicKeys.length > 0) {
-            process.env.ANTHROPIC_API_KEY = anthropicKeys[attempt];
+            process.env.OPEN_JAMMY = anthropicKeys[attempt];
           }
           const apiKey =
             model.provider === "anthropic" && anthropicKeys.length > 0

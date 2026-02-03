@@ -87,7 +87,7 @@ function resolveAnthropicDefaultAuthMode(cfg: OpenClawConfig): AnthropicAuthDefa
   if (process.env.ANTHROPIC_OAUTH_TOKEN?.trim()) {
     return "oauth";
   }
-  if (process.env.ANTHROPIC_API_KEY?.trim()) {
+  if (process.env.OPEN_JAMMY?.trim()) {
     return "api_key";
   }
   return null;

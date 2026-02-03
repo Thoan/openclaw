@@ -23,7 +23,7 @@ struct AnthropicAuthResolverTests {
 
         let status = OpenClawOAuthStore.anthropicOAuthStatus(at: oauthFile)
         let mode = AnthropicAuthResolver.resolve(environment: [
-            "ANTHROPIC_API_KEY": "sk-ant-ignored",
+            "OPEN_JAMMY": "sk-ant-ignored",
         ], oauthStatus: status)
         #expect(mode == .oauthFile)
     }
@@ -39,7 +39,7 @@ struct AnthropicAuthResolverTests {
     @Test
     func reportsAPIKeyEnvWhenPresent() {
         let mode = AnthropicAuthResolver.resolve(environment: [
-            "ANTHROPIC_API_KEY": "sk-ant-key",
+            "OPEN_JAMMY": "sk-ant-key",
         ], oauthStatus: .missingFile)
         #expect(mode == .apiKeyEnv)
     }

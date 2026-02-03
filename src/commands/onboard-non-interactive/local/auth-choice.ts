@@ -74,7 +74,7 @@ export async function applyNonInteractiveAuthChoice(params: {
       cfg: baseConfig,
       flagValue: opts.anthropicApiKey,
       flagName: "--anthropic-api-key",
-      envVar: "ANTHROPIC_API_KEY",
+      envVar: "OPEN_JAMMY",
       runtime,
     });
     if (!resolved) {

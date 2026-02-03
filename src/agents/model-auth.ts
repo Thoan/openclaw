@@ -249,7 +249,7 @@ export function resolveEnvApiKey(provider: string): EnvApiKeyResult | null {
   }
 
   if (normalized === "anthropic") {
-    return pick("ANTHROPIC_OAUTH_TOKEN") ?? pick("ANTHROPIC_API_KEY");
+    return pick("ANTHROPIC_OAUTH_TOKEN") ?? pick("OPEN_JAMMY");
   }
 
   if (normalized === "chutes") {

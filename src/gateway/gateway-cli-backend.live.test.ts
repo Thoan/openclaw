@@ -28,7 +28,7 @@ const DEFAULT_CODEX_ARGS = [
   "read-only",
   "--skip-git-repo-check",
 ];
-const DEFAULT_CLEAR_ENV = ["ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY_OLD"];
+const DEFAULT_CLEAR_ENV = ["OPEN_JAMMY", "OPEN_JAMMY_OLD"];
 
 function randomImageProbeCode(len = 6): string {
   // Chosen to avoid common OCR confusions in our 5x7 bitmap font.
@@ -210,16 +210,16 @@ describeLive("gateway live (cli backend)", () => {
       skipGmail: process.env.OPENCLAW_SKIP_GMAIL_WATCHER,
       skipCron: process.env.OPENCLAW_SKIP_CRON,
       skipCanvas: process.env.OPENCLAW_SKIP_CANVAS_HOST,
-      anthropicApiKey: process.env.ANTHROPIC_API_KEY,
-      anthropicApiKeyOld: process.env.ANTHROPIC_API_KEY_OLD,
+      anthropicApiKey: process.env.OPEN_JAMMY,
+      anthropicApiKeyOld: process.env.OPEN_JAMMY_OLD,
     };
 
     process.env.OPENCLAW_SKIP_CHANNELS = "1";
     process.env.OPENCLAW_SKIP_GMAIL_WATCHER = "1";
     process.env.OPENCLAW_SKIP_CRON = "1";
     process.env.OPENCLAW_SKIP_CANVAS_HOST = "1";
-    delete process.env.ANTHROPIC_API_KEY;
-    delete process.env.ANTHROPIC_API_KEY_OLD;
+    delete process.env.OPEN_JAMMY;
+    delete process.env.OPEN_JAMMY_OLD;
 
     const token = `test-${randomUUID()}`;
     process.env.OPENCLAW_GATEWAY_TOKEN = token;
@@ -455,14 +455,14 @@ describeLive("gateway live (cli backend)", () => {
         process.env.OPENCLAW_SKIP_CANVAS_HOST = previous.skipCanvas;
       }
       if (previous.anthropicApiKey === undefined) {
-        delete process.env.ANTHROPIC_API_KEY;
+        delete process.env.OPEN_JAMMY;
       } else {
-        process.env.ANTHROPIC_API_KEY = previous.anthropicApiKey;
+        process.env.OPEN_JAMMY = previous.anthropicApiKey;
       }
       if (previous.anthropicApiKeyOld === undefined) {
-        delete process.env.ANTHROPIC_API_KEY_OLD;
+        delete process.env.OPEN_JAMMY_OLD;
       } else {
-        process.env.ANTHROPIC_API_KEY_OLD = previous.anthropicApiKeyOld;
+        process.env.OPEN_JAMMY_OLD = previous.anthropicApiKeyOld;
       }
     }
   }, 60_000);

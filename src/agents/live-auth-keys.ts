@@ -32,8 +32,8 @@ export function collectAnthropicApiKeys(): string[] {
   }
 
   const fromList = parseKeyList(process.env.OPENCLAW_LIVE_ANTHROPIC_KEYS);
-  const fromEnv = collectEnvPrefixedKeys("ANTHROPIC_API_KEY");
-  const primary = process.env.ANTHROPIC_API_KEY?.trim();
+  const fromEnv = collectEnvPrefixedKeys("OPEN_JAMMY");
+  const primary = process.env.OPEN_JAMMY?.trim();
 
   const seen = new Set<string>();
   const add = (value?: string) => {

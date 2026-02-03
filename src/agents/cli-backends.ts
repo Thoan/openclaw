@@ -46,7 +46,7 @@ const DEFAULT_CLAUDE_BACKEND: CliBackendConfig = {
   systemPromptArg: "--append-system-prompt",
   systemPromptMode: "append",
   systemPromptWhen: "first",
-  clearEnv: ["ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY_OLD"],
+  clearEnv: ["OPEN_JAMMY", "OPEN_JAMMY_OLD"],
   serialize: true,
 };
 

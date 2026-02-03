@@ -23,14 +23,14 @@ openclaw onboard
 # choose: Anthropic API key
 
 # or non-interactive
-openclaw onboard --anthropic-api-key "$ANTHROPIC_API_KEY"
+openclaw onboard --anthropic-api-key "$OPEN_JAMMY"
 ```
 
 ### Config snippet
 
 ```json5
 {
-  env: { ANTHROPIC_API_KEY: "sk-ant-..." },
+  env: { OPEN_JAMMY: "sk-ant-..." },
   agents: { defaults: { model: { primary: "anthropic/claude-opus-4-5" } } },
 }
 ```

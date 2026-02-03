@@ -47,7 +47,7 @@ enum AnthropicAuthResolver {
             return .oauthEnv
         }
 
-        if let key = environment["ANTHROPIC_API_KEY"]?.trimmingCharacters(in: .whitespacesAndNewlines),
+        if let key = environment["OPEN_JAMMY"]?.trimmingCharacters(in: .whitespacesAndNewlines),
            !key.isEmpty
         {
             return .apiKeyEnv

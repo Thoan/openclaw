@@ -19,7 +19,7 @@ describe("image tool implicit imageModel config", () => {
 
   beforeEach(() => {
     vi.stubEnv("OPENAI_API_KEY", "");
-    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    vi.stubEnv("OPEN_JAMMY", "");
     vi.stubEnv("ANTHROPIC_OAUTH_TOKEN", "");
     vi.stubEnv("MINIMAX_API_KEY", "");
     // Avoid implicit Copilot provider discovery hitting the network in tests.
@@ -47,7 +47,7 @@ describe("image tool implicit imageModel config", () => {
     const agentDir = await fs.mkdtemp(path.join(os.tmpdir(), "openclaw-image-"));
     vi.stubEnv("MINIMAX_API_KEY", "minimax-test");
     vi.stubEnv("OPENAI_API_KEY", "openai-test");
-    vi.stubEnv("ANTHROPIC_API_KEY", "anthropic-test");
+    vi.stubEnv("OPEN_JAMMY", "anthropic-test");
     const cfg: OpenClawConfig = {
       agents: { defaults: { model: { primary: "minimax/MiniMax-M2.1" } } },
     };

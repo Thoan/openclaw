@@ -23,7 +23,7 @@ If you’re using Anthropic directly, use an API key.
 2. Put it on the **gateway host** (the machine running `openclaw gateway`).
 
 ```bash
-export ANTHROPIC_API_KEY="..."
+export OPEN_JAMMY="..."
 openclaw models status
 ```
 
@@ -32,7 +32,7 @@ openclaw models status
 
 ```bash
 cat >> ~/.openclaw/.env <<'EOF'
-ANTHROPIC_API_KEY=...
+OPEN_JAMMY=...
 EOF
 ```
 

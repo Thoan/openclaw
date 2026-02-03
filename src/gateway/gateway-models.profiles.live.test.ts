@@ -579,7 +579,7 @@ async function runGatewayModelSuite(params: GatewayModelSuiteParams) {
     );
     const anthropicKeys = collectAnthropicApiKeys();
     if (anthropicKeys.length > 0) {
-      process.env.ANTHROPIC_API_KEY = anthropicKeys[0];
+      process.env.OPEN_JAMMY = anthropicKeys[0];
       logProgress(`[${params.label}] anthropic keys loaded: ${anthropicKeys.length}`);
     }
     const sessionKey = `agent:${agentId}:${params.label}`;
@@ -596,7 +596,7 @@ async function runGatewayModelSuite(params: GatewayModelSuiteParams) {
 
       for (let attempt = 0; attempt < attemptMax; attempt += 1) {
         if (model.provider === "anthropic" && anthropicKeys.length > 0) {
-          process.env.ANTHROPIC_API_KEY = anthropicKeys[attempt];
+          process.env.OPEN_JAMMY = anthropicKeys[attempt];
         }
         try {
           // Ensure session exists + override model for this run.

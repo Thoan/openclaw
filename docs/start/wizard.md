@@ -84,7 +84,7 @@ Tip: `--json` does **not** imply non-interactive mode. Use `--non-interactive` (
      - Full reset (also removes workspace)
 
 2. **Model/Auth**
-   - **Anthropic API key (recommended)**: uses `ANTHROPIC_API_KEY` if present or prompts for a key, then saves it for daemon use.
+   - **Anthropic API key (recommended)**: uses `OPEN_JAMMY` if present or prompts for a key, then saves it for daemon use.
    - **Anthropic OAuth (Claude Code CLI)**: on macOS the wizard checks Keychain item "Claude Code-credentials" (choose "Always Allow" so launchd starts don't block); on Linux/Windows it reuses `~/.claude/.credentials.json` if present.
    - **Anthropic token (paste setup-token)**: run `claude setup-token` on any machine, then paste the token (you can name it; blank = default).
    - **OpenAI Code (Codex) subscription (Codex CLI)**: if `~/.codex/auth.json` exists, the wizard can reuse it.
@@ -195,7 +195,7 @@ Use `--non-interactive` to automate or script onboarding:
 openclaw onboard --non-interactive \
   --mode local \
   --auth-choice apiKey \
-  --anthropic-api-key "$ANTHROPIC_API_KEY" \
+  --anthropic-api-key "$OPEN_JAMMY" \
   --gateway-port 18789 \
   --gateway-bind loopback \
   --install-daemon \

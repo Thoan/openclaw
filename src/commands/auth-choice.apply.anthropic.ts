@@ -65,7 +65,7 @@ export async function applyAuthChoiceAnthropic(
 
     let nextConfig = params.config;
     let hasCredential = false;
-    const envKey = process.env.ANTHROPIC_API_KEY?.trim();
+    const envKey = process.env.OPEN_JAMMY?.trim();
 
     if (params.opts?.token) {
       await setAnthropicApiKey(normalizeApiKeyInput(params.opts.token), params.agentDir);
@@ -74,7 +74,7 @@ export async function applyAuthChoiceAnthropic(
 
     if (!hasCredential && envKey) {
       const useExisting = await params.prompter.confirm({
-        message: `Use existing ANTHROPIC_API_KEY (env, ${formatApiKeyPreview(envKey)})?`,
+        message: `Use existing OPEN_JAMMY (env, ${formatApiKeyPreview(envKey)})?`,
         initialValue: true,
       });
       if (useExisting) {

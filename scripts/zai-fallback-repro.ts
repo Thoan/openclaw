@@ -16,7 +16,7 @@ function pickAnthropicEnv(): { type: "oauth" | "api"; value: string } | null {
   if (oauth) {
     return { type: "oauth", value: oauth };
   }
-  const api = process.env.ANTHROPIC_API_KEY?.trim();
+  const api = process.env.OPEN_JAMMY?.trim();
   if (api) {
     return { type: "api", value: api };
   }
@@ -68,7 +68,7 @@ async function main() {
   const anthropic = pickAnthropicEnv();
   const zaiKey = pickZaiKey();
   if (!anthropic) {
-    console.error("Missing ANTHROPIC_OAUTH_TOKEN or ANTHROPIC_API_KEY.");
+    console.error("Missing ANTHROPIC_OAUTH_TOKEN or OPEN_JAMMY.");
     process.exit(1);
   }
   if (!zaiKey) {
@@ -115,13 +115,13 @@ async function main() {
   const envValidAnthropic: NodeJS.ProcessEnv = {
     ...baseEnv,
     ANTHROPIC_OAUTH_TOKEN: anthropic.type === "oauth" ? anthropic.value : "",
-    ANTHROPIC_API_KEY: anthropic.type === "api" ? anthropic.value : "",
+    OPEN_JAMMY: anthropic.type === "api" ? anthropic.value : "",
   };
 
   const envInvalidAnthropic: NodeJS.ProcessEnv = {
     ...baseEnv,
     ANTHROPIC_OAUTH_TOKEN: anthropic.type === "oauth" ? "invalid" : "",
-    ANTHROPIC_API_KEY: anthropic.type === "api" ? "invalid" : "",
+    OPEN_JAMMY: anthropic.type === "api" ? "invalid" : "",
   };
 
   console.log("== Run 1: create tool history (primary only)");
